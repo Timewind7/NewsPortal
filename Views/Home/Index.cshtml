@@ -1,0 +1,68 @@
+@model List<NewsPortal.Api.Models.Article>
+
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div style="text-align: center; margin-bottom: 50px;">
+    <h1 style="font-size: 48px; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Останні новини
+    </h1>
+    <p style="color: #7f8c8d; font-size: 18px;">Будьте в курсі найсвіжіших подій</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card" style="text-align: center;">
+        <p style="font-size: 18px;">Немає новин. Будьте першим, хто додасть новину!</p>
+        <a href="/Articles/Create" class="btn btn-primary" style="margin-top: 20px;">➕ Додати новину</a>
+    </div>
+}
+else
+{
+    <div class="news-grid">
+        @foreach (var article in Model)
+        {
+            <div class="card">
+                <span class="category-badge">Новина</span>
+                <h2>@article.Title</h2>
+                <div class="news-meta">
+                    <span>✍️ Автор: @(article.User?.UserName ?? "Невідомий")</span>
+                    <span>📅 @article.CreatedAt.ToString("dd MMMM yyyy, HH:mm")</span>
+                    <span>👁️ 1.2K переглядів</span>
+                </div>
+                <div class="news-content">
+                    <p>@(article.Content.Length > 150 ? article.Content.Substring(0, 150) + "..." : article.Content)</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/Articles/Details/@article.Id" class="btn btn-primary">Читати далі →</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .news-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .category-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    
+    .card-footer {
+        margin-top: 20px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+</style>

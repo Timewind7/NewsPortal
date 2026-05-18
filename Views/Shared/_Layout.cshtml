@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Новини</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="/">📰 NewsPortal</a>
+                </div>
+                <div class="nav">
+                    <a href="/">🏠 Головна</a>
+                    <a href="/Articles/MyArticles">📄 Мої новини</a>
+                    <a href="/Articles/Create">✍️ Додати новину</a>
+                    
+                    @if(string.IsNullOrEmpty(Context.Session.GetString("UserId")))
+                    {
+                        <a href="/Account/Login">🔐 Вхід</a>
+                        <a href="/Account/Register">📝 Реєстрація</a>
+                    }
+                    else
+                    {
+                        <div class="user-menu">
+                            <div class="user-avatar" onclick="toggleUserMenu()">
+                                <div class="avatar-circle">
+                                    @(Context.Session.GetString("UserName")?.FirstOrDefault().ToString().ToUpper() ?? "U")
+                                </div>
+                                <span>@Context.Session.GetString("UserName")</span>
+                                <span>▼</span>
+                            </div>
+                            <div class="user-dropdown" id="userDropdown">
+                                <a href="/Account/Profile">👤 Мій профіль</a>
+                                <a href="/Articles/MyArticles">📝 Мої новини</a>
+                                <a href="/Articles/Create">✍️ Нова новина</a>
+                                <hr />
+                                <a href="/Account/Logout" style="color: #dc3545;">🚪 Вихід</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>© 2024 NewsPortal - Ваш надійний джерело новин</p>
+            <p style="margin-top: 10px; font-size: 14px;">Діліться своїми історіями зі світом</p>
+        </div>
+    </div>
+
+    <button class="scroll-top" onclick="scrollToTop()" id="scrollTopBtn">↑</button>
+
+    <script>
+        function toggleUserMenu() {
+            var dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-avatar')) {
+                var dropdowns = document.getElementsByClassName('user-dropdown');
+                for (var i = 0; i < dropdowns.length; i++) {
+                    dropdowns[i].classList.remove('show');
+                }
+            }
+        }
+        
+        window.onscroll = function() {
+            var btn = document.getElementById('scrollTopBtn');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s forwards`;
+                card.style.opacity = '0';
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

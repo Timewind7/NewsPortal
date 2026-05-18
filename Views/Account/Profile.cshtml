@@ -1,0 +1,42 @@
+@model NewsPortal.Api.Models.User
+
+@{
+    ViewData["Title"] = "Мій профіль";
+    var articlesCount = ViewBag.ArticlesCount ?? 0;
+}
+
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card" style="text-align: center;">
+        <div class="profile-avatar">
+            <div class="avatar-large">
+                @(Model.UserName?.FirstOrDefault().ToString().ToUpper() ?? "U")
+            </div>
+        </div>
+        
+        <h2>@Model.UserName</h2>
+        <p style="color: #667eea; font-weight: 600;">@Model.Email</p>
+        
+        <div class="profile-stats">
+            <div class="stat">
+                <div class="stat-number">@Model.CreatedAt.ToString("dd.MM.yyyy")</div>
+                <div class="stat-label">Дата реєстрації</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">@articlesCount</div>
+                <div class="stat-label">Написано статей</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Коментарів</div>
+            </div>
+        </div>
+        
+        <hr style="margin: 30px 0;" />
+        
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="/Articles/MyArticles" class="btn btn-primary">📄 Мої новини</a>
+            <a href="/Articles/Create" class="btn btn-outline">✍️ Нова новина</a>
+            <a href="/Account/Logout" class="btn btn-danger">🚪 Вихід</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Створити новину";
+}
+
+<div style="max-width: 800px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 30px;">✍️ Створення новини</h2>
+    
+    <form method="post" action="/Articles/Create">
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Заголовок новини:</label>
+            <input type="text" name="Title" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" required />
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: bold;">Текст новини:</label>
+            <textarea name="Content" rows="12" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" required></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button type="submit" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;">
+                📤 Опублікувати
+            </button>
+            <a href="/" style="background: #6c757d; color: white; padding: 12px 30px; text-decoration: none; border-radius: 8px; font-size: 16px;">
+                ❌ Скасувати
+            </a>
+        </div>
+    </form>
+</div>

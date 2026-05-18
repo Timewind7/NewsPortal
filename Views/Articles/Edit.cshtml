@@ -1,0 +1,28 @@
+@model NewsPortal.Api.Models.Article
+
+@{
+    ViewData["Title"] = "Редагувати новину";
+}
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 30px;">✏️ Редагування новини</h2>
+    
+    <form method="post" action="/Articles/Edit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        
+        <div class="form-group">
+            <label>Заголовок новини</label>
+            <input type="text" name="Title" class="form-control" value="@Model.Title" required />
+        </div>
+        
+        <div class="form-group">
+            <label>Текст новини</label>
+            <textarea name="Content" class="form-control" rows="12" required>@Model.Content</textarea>
+        </div>
+        
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+            <button type="submit" class="btn btn-primary">💾 Зберегти зміни</button>
+            <a href="/Articles/Details/@Model.Id" class="btn btn-outline">❌ Скасувати</a>
+        </div>
+    </form>
+</div>

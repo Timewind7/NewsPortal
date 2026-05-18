@@ -1,0 +1,76 @@
+@model NewsPortal.Api.Models.Article
+
+@{
+    ViewData["Title"] = Model.Title;
+    var comments = ViewBag.Comments as List<NewsPortal.Api.Models.Comment> ?? new List<NewsPortal.Api.Models.Comment>();
+    var userId = Context.Session.GetString("UserId");
+}
+
+<div class="card" style="margin-bottom: 30px;">
+    <h1>@Model.Title</h1>
+    
+    <div class="news-meta">
+        <span>✍️ Автор: @(Model.User?.UserName ?? "Невідомий")</span>
+        <span>📅 @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+    </div>
+    
+    <hr />
+    
+    <div class="news-content" style="font-size: 18px; line-height: 1.8;">
+        <p>@Model.Content</p>
+    </div>
+    
+    <div style="margin-top: 30px; display: flex; gap: 10px;">
+        <a href="/" class="btn btn-outline">← На головну</a>
+        
+        @if (!string.IsNullOrEmpty(userId) && userId == Model.UserId.ToString())
+        {
+            <a href="/Articles/Edit/@Model.Id" class="btn btn-primary">✏️ Редагувати</a>
+            <a href="/Articles/Delete/@Model.Id" class="btn btn-danger" onclick="return confirm('Видалити цю новину?')">🗑️ Видалити</a>
+        }
+    </div>
+</div>
+
+<!-- Секція коментарів -->
+<div class="comments-section">
+    <h3>💬 Коментарі (@comments.Count)</h3>
+    
+    @if (!comments.Any())
+    {
+        <p style="color: #7f8c8d; padding: 20px 0;">Ще немає коментарів. Будьте першим!</p>
+    }
+    else
+    {
+        @foreach (var comment in comments)
+        {
+            <div class="comment">
+                <div class="comment-author">@(comment.User?.UserName ?? "Невідомий")</div>
+                <div class="comment-date">@comment.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+                <div class="comment-text">@comment.Text</div>
+                @if (!string.IsNullOrEmpty(userId) && userId == comment.UserId.ToString())
+                {
+                    <a href="/Articles/DeleteComment/@comment.Id" class="btn-danger" style="font-size: 12px; text-decoration: none; display: inline-block; margin-top: 10px;" onclick="return confirm('Видалити коментар?')">🗑️ Видалити коментар</a>
+                }
+            </div>
+        }
+    }
+    
+    <!-- Форма додавання коментаря -->
+    @if (!string.IsNullOrEmpty(userId))
+    {
+        <div style="margin-top: 30px;">
+            <h4>Залишити коментар</h4>
+            <form method="post" action="/Articles/AddComment">
+                <input type="hidden" name="articleId" value="@Model.Id" />
+                <textarea name="text" class="form-control" rows="4" placeholder="Напишіть ваш коментар..." required></textarea>
+                <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Відправити →</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <div style="margin-top: 30px; text-align: center; padding: 20px; background: #e9ecef; border-radius: 12px;">
+            <p>🔐 <a href="/Account/Login">Увійдіть</a> щоб залишити коментар</p>
+        </div>
+    }
+</div>

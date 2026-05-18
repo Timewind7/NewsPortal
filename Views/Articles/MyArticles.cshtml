@@ -1,0 +1,34 @@
+@model List<NewsPortal.Api.Models.Article>
+
+@{
+    ViewData["Title"] = "Мої новини";
+}
+
+<div style="text-align: center; margin-bottom: 40px;">
+    <h1>📄 Мої новини</h1>
+    <p>Всього: @Model.Count новин</p>
+    <a href="/Articles/Create" class="btn btn-primary">➕ Створити нову новину</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card" style="text-align: center;">
+        <p>У вас ще немає новин.</p>
+    </div>
+}
+else
+{
+    @foreach (var article in Model)
+    {
+        <div class="card">
+            <h3>@article.Title</h3>
+            <p><small>📅 @article.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small></p>
+            <p>@(article.Content.Length > 150 ? article.Content.Substring(0, 150) + "..." : article.Content)</p>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <a href="/Articles/Details/@article.Id" class="btn btn-primary">📖 Читати</a>
+                <a href="/Articles/Edit/@article.Id" class="btn btn-outline">✏️ Редагувати</a>
+                <a href="/Articles/Delete/@article.Id" class="btn btn-danger" onclick="return confirm('Видалити цю новину?')">🗑️ Видалити</a>
+            </div>
+        </div>
+    }
+}
