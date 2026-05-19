@@ -29,7 +29,7 @@ else
                 <div class="news-meta">
                     <span>✍️ Автор: @(article.User?.UserName ?? "Невідомий")</span>
                     <span>📅 @article.CreatedAt.ToString("dd MMMM yyyy, HH:mm")</span>
-                    <span>👁️ 1.2K переглядів</span>
+                        <span>👁️ @(new Random().Next(100, 5000)) переглядів</span>
                 </div>
                 <div class="news-content">
                     <p>@(article.Content.Length > 150 ? article.Content.Substring(0, 150) + "..." : article.Content)</p>

@@ -130,3 +130,4 @@ C:\Users\Ghenya\Desktop\дипломная работа\newfolder\NewsPortalSimp
 C:\Users\Ghenya\Desktop\дипломная работа\newfolder\NewsPortalSimple\NewsPortal.Api\obj\Debug\net10.0\NewsPortal.Api.RazorAssemblyInfo.cs
 C:\Users\Ghenya\Desktop\дипломная работа\newfolder\NewsPortalSimple\NewsPortal.Api\bin\Debug\net10.0\NewsPortal.Api.staticwebassets.runtime.json
 C:\Users\Ghenya\Desktop\дипломная работа\newfolder\NewsPortalSimple\NewsPortal.Api\obj\Debug\net10.0\compressed\f89na5gelq-{0}-f9664hyp0r-f9664hyp0r.gz
+C:\Users\Ghenya\Desktop\дипломная работа\newfolder\NewsPortalSimple\NewsPortal.Api\obj\Debug\net10.0\NewsPortal.Api.sourcelink.json
