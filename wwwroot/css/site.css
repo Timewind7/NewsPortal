@@ -54,7 +54,6 @@ body {
     100% { background-position: 1000px 0; }
 }
 
-/* Header */
 .header {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     color: white;
@@ -121,7 +120,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* Меню користувача */
+
 .user-menu {
     position: relative;
 }
@@ -191,14 +190,13 @@ body {
     border-top: 1px solid #eee;
 }
 
-/* Основний контент */
+
 .main {
     min-height: calc(100vh - 200px);
     padding: 40px 0;
     animation: fadeInUp 0.6s ease-out;
 }
 
-/* Картки новин */
 .card {
     background: white;
     border-radius: 16px;
@@ -244,7 +242,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Кнопки */
 .btn {
     display: inline-block;
     padding: 10px 24px;
@@ -283,7 +280,6 @@ body {
     color: white;
 }
 
-/* Форми */
 .form-group {
     margin-bottom: 20px;
 }
@@ -315,7 +311,6 @@ textarea.form-control {
     min-height: 150px;
 }
 
-/* Коментарі */
 .comments-section {
     margin-top: 40px;
     background: #f8f9fa;
@@ -366,7 +361,6 @@ textarea.form-control {
     transform: scale(1.1);
 }
 
-/* Footer */
 .footer {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     color: white;
@@ -375,7 +369,6 @@ textarea.form-control {
     margin-top: 60px;
 }
 
-/* Кнопка "Наверх" */
 .scroll-top {
     position: fixed;
     bottom: 30px;
@@ -403,7 +396,6 @@ textarea.form-control {
     display: flex;
 }
 
-/* Адаптивність */
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;
@@ -437,7 +429,6 @@ textarea.form-control {
     }
 }
 
-/* Стилі для профілю */
 .profile-avatar {
     margin-bottom: 20px;
 }
@@ -480,7 +471,6 @@ textarea.form-control {
     margin-top: 5px;
 }
 
-/* Категорії */
 .category-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -492,7 +482,6 @@ textarea.form-control {
     margin-bottom: 15px;
 }
 
-/* Картка події */
 .news-grid {
     display: flex;
     flex-direction: column;
@@ -511,7 +500,6 @@ textarea.form-control {
     gap: 10px;
 }
 
-/* Ефект ripple для кнопок */
 .btn {
     position: relative;
     overflow: hidden;

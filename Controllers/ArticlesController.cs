@@ -14,7 +14,7 @@ public class ArticlesController : Controller
         _context = context;
     }
 
-    // Деталі новини з коментарями
+    //Деталі новини з коментарями
     public async Task<IActionResult> Details(int id)
     {
         var article = await _context.Articles
@@ -36,7 +36,7 @@ public class ArticlesController : Controller
         return View(article);
     }
 
-    // GET: Створення новини
+    //Створення новини
     [HttpGet]
     public IActionResult Create()
     {
@@ -48,7 +48,6 @@ public class ArticlesController : Controller
         return View();
     }
 
-    // POST: Створення новини
     [HttpPost]
     public async Task<IActionResult> Create(Article article)
     {
@@ -67,7 +66,7 @@ public class ArticlesController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    // GET: Редагування новини
+    //Редагування новини
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -86,7 +85,6 @@ public class ArticlesController : Controller
         return View(article);
     }
 
-    // POST: Редагування новини
     [HttpPost]
     public async Task<IActionResult> Edit(Article article)
     {
@@ -127,7 +125,7 @@ public class ArticlesController : Controller
         return View(articles);
     }
 
-    // Видалення новини (разом з коментарями)
+    // Видалення новини
     public async Task<IActionResult> Delete(int id)
     {
         var userId = HttpContext.Session.GetString("UserId");
@@ -139,7 +137,7 @@ public class ArticlesController : Controller
         var article = await _context.Articles.FindAsync(id);
         if (article != null && article.UserId == int.Parse(userId))
         {
-            // Видаляємо всі коментарі до цієї статті
+            
             var comments = _context.Comments.Where(c => c.ArticleId == id);
             _context.Comments.RemoveRange(comments);
             
@@ -179,7 +177,7 @@ public class ArticlesController : Controller
         return RedirectToAction("Details", new { id = articleId });
     }
 
-    // Видалення коментаря (тільки для автора)
+    // Видалення коментаря
     public async Task<IActionResult> DeleteComment(int id)
     {
         var userId = HttpContext.Session.GetString("UserId");
